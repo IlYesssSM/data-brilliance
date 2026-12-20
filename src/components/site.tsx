@@ -5,10 +5,10 @@ import { ArrowUpRight, ImageIcon, Linkedin, Loader2, Mail, PlayCircle, Send } fr
 import { contactEmail, linkedInUrl, type Media } from "@/data/portfolio";
 
 const navItems = [
-  { href: "/#expertise", label: "Expertise" },
+  { href: "/#competences", label: "Compétences" },
+  { href: "/#alternance", label: "Alternance" },
   { href: "/#projets", label: "Projets" },
   { href: "/#outils", label: "Outils" },
-  { href: "/#prestations", label: "Prestations" },
   { href: "/#referents", label: "Référents" },
 ];
 
@@ -61,7 +61,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-        <p>© 2026 Ilyes Lakhdar · Data Analyst freelance · IA & automatisation</p>
+        <p>© 2026 Ilyes Lakhdar · Data Engineer en alternance</p>
         <div className="flex flex-wrap items-center gap-5">
           <span>Grenoble, France</span>
           <a href={`mailto:${contactEmail}`} className="transition-colors hover:text-primary">{contactEmail}</a>
@@ -121,10 +121,8 @@ export function MediaFrame({ media, className = "", aspect = "aspect-video", fit
 }
 
 const subjects = [
-  "Prestation A · Préparation de données",
-  "Prestation B · Dashboard",
-  "Prestation C · Automatisation",
-  "Opportunité de recrutement",
+  "Proposition d’alternance",
+  "Demande d’entretien",
   "Autre demande",
 ];
 
@@ -190,7 +188,7 @@ export function ContactForm() {
           required
           rows={5}
           className={`${fieldClass} resize-y`}
-          placeholder="Décrivez votre besoin : vos fichiers actuels, ce qui vous prend du temps, ce que vous aimeriez suivre…"
+          placeholder="Présentez votre entreprise, l’équipe data et le poste proposé…"
         />
       </label>
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />

@@ -1,4 +1,4 @@
-// Contenus du portfolio : projets, outils, prestations et référents.
+// Contenus du portfolio : projets, outils et référents.
 // Pour ajouter une image, déposer le fichier dans public/projets/ et renseigner `src`.
 // Un média sans `src` s'affiche comme un emplacement vide [ ... ] à compléter.
 
@@ -18,7 +18,7 @@ export type Media = {
 
 export type Project = {
   slug: string;
-  category: "Expérience professionnelle" | "Projet client" | "Projet IA" | "Projet académique";
+  category: "Expérience professionnelle" | "Projet client" | "Projet personnel" | "Projet académique";
   title: string;
   organization: string;
   period?: string;
@@ -30,7 +30,7 @@ export type Project = {
   context: string;
   actions: string[];
   results: string[];
-  /** Ce que le projet démontre pour un client ou un recruteur */
+  /** Ce que le projet démontre pour un recruteur */
   proof: string;
   cover: Media;
   gallery: Media[];
@@ -49,8 +49,8 @@ export const projects: Project[] = [
     period: "Mai — Août 2025",
     role: "Data Analyst (stage de fin d’études)",
     summary:
-      "45 fichiers d’enquête hétérogènes (2002 → 2024) transformés en une base unique, des tableaux de bord Power BI et des cartes QGIS pour suivre le stationnement dans le temps et dans l’espace.",
-    tags: ["Power BI", "Python", "VBA", "SQL", "QGIS", "ETL"],
+      "Une chaîne ETL complète : 45 fichiers d’enquête hétérogènes (2002 → 2024) extraits, nettoyés et chargés dans une base relationnelle unique, puis exploités dans Power BI et QGIS.",
+    tags: ["ETL", "Python", "SQL", "VBA", "Modélisation", "Power BI", "QGIS"],
     figures: [
       { value: "45", label: "fichiers Excel unifiés" },
       { value: "22 ans", label: "d’enquêtes (2002 → 2024)" },
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Des cartes qui rendent les écarts entre quartiers immédiatement visibles.",
     ],
     proof:
-      "Je sais reprendre des fichiers Excel désordonnés accumulés depuis des années, les fiabiliser et en tirer un outil de pilotage que l’équipe utilise seule.",
+      "Je sais concevoir une chaîne d’intégration de données de bout en bout : extraire des sources hétérogènes, les normaliser dans un modèle relationnel, contrôler leur qualité et rendre le flux reproductible.",
     cover: {
       src: "/projets/grenoble-dashboard-secteurs.webp",
       alt: "Tableau de bord Power BI des secteurs de stationnement payant de la Ville de Grenoble",
@@ -99,100 +99,37 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "outil-decisionnel-gf38",
-    category: "Projet client",
-    title: "Outil décisionnel de suivi des performances",
-    organization: "Grenoble Foot 38 · IUT2 Grenoble",
-    period: "2024 — 2025",
-    role: "Data Analyst · équipe de 3",
+    slug: "pipeline-donnees-champions-league",
+    category: "Projet personnel",
+    title: "UCL Hub : pipeline de données Ligue des champions",
+    organization: "Application en production",
+    role: "Conception et développement",
     summary:
-      "Des rapports Power BI pour le staff du GF38 : charge d’entraînement, performances GPS, forme et poids des joueurs, comparés aux objectifs fixés par le préparateur physique.",
-    tags: ["Power BI", "DAX", "Power Query", "Excel", "Gestion de projet"],
-    figures: [
-      { value: "5", label: "sources Excel modélisées" },
-      { value: "66", label: "variables GPS exploitées" },
-      { value: "3", label: "rapports Power BI livrés" },
-      { value: "4 mois", label: "de projet avec un vrai client" },
-    ],
-    context:
-      "L’entraîneur adjoint en charge de la performance du GF38 consolidait à la main des données GPS, de ressenti (RPE / wellness) et de poids. Objectif : comparer entraînements et matchs et produire un rapport clair pour le coach.",
-    actions: [
-      "Analyse du fichier source (GPS, RPE, poids, cibles, objectifs) et du dictionnaire de variables fourni par le club.",
-      "Modèle de données Power BI : extraction des sessions d’entraînement en dimension, calendrier, relations joueurs / dates.",
-      "Mesures DAX : ratios de charge, moyenne mobile sur 21 jours, comparaison à même « day code », écarts aux cibles.",
-      "Rapports interactifs avec signets, mise en forme conditionnelle et zone de commentaires pour le coach.",
-      "Pilotage PRINCE2 + Agile : spécifications, maquettes, matrice des risques, cahier de recettes, Trello.",
-      "Documentation d’installation et d’utilisation remise au club.",
-    ],
-    results: [
-      "Moins de manipulations manuelles et moins d’erreurs de saisie.",
-      "Rapports produits en quelques clics au lieu d’une consolidation à la main.",
-      "Un staff qui lit la charge de chaque joueur d’un coup d’œil grâce aux codes couleur.",
-    ],
-    proof:
-      "Je sais recueillir un besoin métier, le traduire en indicateurs et livrer un outil documenté à un client non technicien.",
-    cover: {
-      src: "/projets/gf38-apercu-entrainement.webp",
-      alt: "Rapport Power BI d’aperçu d’une session d’entraînement du GF38, noms des joueurs floutés",
-      caption: "Aperçu d’une session d’entraînement (noms des joueurs floutés).",
-    },
-    gallery: [
-      {
-        src: "/projets/gf38-metaboliques.webp",
-        alt: "Rapport coach sur les indicateurs métaboliques et énergétiques, noms floutés",
-        caption: "Rapport au coach : indicateurs GPS et commentaires (noms floutés).",
-      },
-      {
-        src: "/projets/gf38-architecture.webp",
-        alt: "Schéma de l’architecture des fichiers du projet",
-        caption: "Architecture : un fichier Excel source, deux rapports Power BI.",
-      },
-      {
-        src: "/projets/gf38-modele-donnees.webp",
-        alt: "Modèle de données Power BI du projet GF38, noms des champs floutés",
-        caption: "Modèle de données Power BI (champs floutés).",
-      },
-      {
-        video: "/projets/gf38-demo-session.mp4",
-        alt: "Démonstration du rapport Power BI d’aperçu d’une session d’entraînement, noms des joueurs floutés",
-        caption: "Démonstration : filtres par date et par joueur sur l’aperçu d’une session (noms floutés).",
-      },
-    ],
-    logo: { src: "/projets/logo-gf38.png", alt: "Logo Grenoble Foot 38", caption: "Grenoble Foot 38" },
-  },
-  {
-    slug: "application-ia-champions-league",
-    category: "Projet IA",
-    title: "UCL Hub — application Ligue des champions",
-    organization: "Projet personnel",
-    role: "Conception et développement assistés par IA",
-    summary:
-      "Une application web qui affiche en direct les données de la Ligue des champions (matchs, classement, buteurs et passeurs) à partir d’une API, construite avec Lovable en un temps record. Démonstration vidéo disponible sur LinkedIn.",
-    tags: ["IA · Lovable", "API", "TypeScript", "Supabase", "Cache de données"],
+      "Un flux de données automatisé : ingestion depuis l’API football-data.org, stockage et cache dans PostgreSQL, rafraîchissement planifié et repli en cas de panne, restitué dans une application web en ligne.",
+    tags: ["API REST", "PostgreSQL", "Supabase", "TypeScript", "Cache de données"],
     figures: [
       { value: "4", label: "pages : accueil, matchs, classement, joueurs" },
       { value: "1 h / 6 h", label: "de cache selon la donnée" },
       { value: "0", label: "clé d’API exposée côté navigateur" },
     ],
     context:
-      "Montrer qu’avec l’IA, on peut livrer rapidement un outil de données complet et fiable : de l’appel à une API externe jusqu’à une interface claire, en production.",
+      "Construire un flux de données fiable à partir d’une source externe limitée en requêtes : de l’appel à l’API jusqu’à une interface claire, en production.",
     actions: [
       "Connexion à l’API football-data.org via des fonctions serveur : la clé d’API ne quitte jamais le serveur.",
       "Cache des réponses dans une base Supabase (PostgreSQL), rafraîchi toutes les heures pour les matchs et toutes les 6 h pour le classement et les buteurs.",
       "Repli automatique sur les données en cache si l’API est indisponible ou si le quota de requêtes est atteint.",
       "Accueil avec prochain match et compte à rebours, derniers résultats, top buteurs et top 5 du classement.",
       "Matchs regroupés par phase et par journée, filtrables par équipe ou par recherche ; classement triable avec zones de qualification ; top 10 buteurs et passeurs.",
-      "Développement piloté par prompts avec Lovable (TanStack Start, React, TypeScript, Tailwind), puis vérification du code et des données.",
+      "Application web en TanStack Start, React et TypeScript, avec contrôle de la cohérence des données affichées.",
     ],
     results: [
       "Une application en ligne, toujours à jour, sans saisie manuelle.",
       "Une architecture qui respecte les limites de l’API et reste disponible même en cas de panne de la source.",
     ],
     proof:
-      "Je sais m’appuyer sur l’IA pour livrer vite un outil de données connecté à une source externe, robuste et prêt à l’emploi, pas seulement une maquette.",
+      "Je sais ingérer une source externe, stocker et rafraîchir les données selon un calendrier, et rendre le flux robuste aux pannes et aux limites de l’API.",
     links: [
       { label: "Voir l’application en ligne", url: "https://ucl-hub.lovable.app" },
-      { label: "Voir la démo vidéo sur LinkedIn", url: "https://lnkd.in/p/eW5S9Tqs" },
     ],
     cover: {
       src: "/projets/ucl-hub-accueil.webp",
@@ -207,9 +144,38 @@ export const projects: Project[] = [
       },
       {
         alt: "Vidéo de démonstration de l’application UCL Hub",
-        caption: "Vidéo de démonstration (post LinkedIn)",
+        caption: "Vidéo de démonstration",
       },
     ],
+  },
+  {
+    slug: "benchmark-big-data-spark",
+    category: "Projet académique",
+    title: "Benchmark Big Data : Python vs Spark",
+    organization: "BUT Science des Données · Université Grenoble Alpes",
+    period: "2025",
+    role: "Projet en binôme",
+    summary:
+      "Comparaison des temps de traitement entre Python natif et Apache Spark sur des corpus de 10 Mo à 1 Go : Spark traite 1 Go en 9 s contre 132 s.",
+    tags: ["PySpark", "Python", "Big Data", "Performance"],
+    figures: [
+      { value: "×15", label: "plus rapide avec Spark sur 1 Go" },
+      { value: "1 Go", label: "de texte traité" },
+    ],
+    context: "Mesurer à partir de quel volume un traitement distribué devient rentable.",
+    actions: [
+      "Constitution de corpus de 10 Mo à 1 Go (Projet Gutenberg).",
+      "WordCount avec filtrage des mots vides en Python natif puis en Spark (RDD, map / reduceByKey).",
+      "Mesure et visualisation des temps d’exécution.",
+    ],
+    results: ["Spark garde une progression quasi linéaire là où Python natif explose au-delà de 500 Mo."],
+    proof: "Je sais mettre en œuvre un traitement distribué avec Spark et choisir l’outil adapté au volume de données.",
+    cover: {
+      src: "/projets/spark-benchmark.webp",
+      alt: "Graphique comparant les temps d’exécution de Python natif et de Spark",
+      caption: "Temps d’exécution selon la taille du fichier.",
+    },
+    gallery: [],
   },
   {
     slug: "base-donnees-diamfab",
@@ -239,7 +205,7 @@ export const projects: Project[] = [
       "Une base mieux structurée pour croiser paramètres de fabrication et caractérisations.",
     ],
     proof:
-      "Je sais m’intégrer vite dans un environnement technique exigeant et fiabiliser la saisie de données métier.",
+      "Je sais m’intégrer vite dans un environnement technique exigeant, faire évoluer un schéma de base existant et fiabiliser l’alimentation des données.",
     cover: {
       src: "/projets/logo-diamfab.webp",
       alt: "Logo DIAMFAB",
@@ -280,6 +246,68 @@ export const projects: Project[] = [
     gallery: [],
   },
   {
+    slug: "outil-decisionnel-gf38",
+    category: "Projet client",
+    title: "Outil décisionnel de suivi des performances",
+    organization: "Grenoble Foot 38 · IUT2 Grenoble",
+    period: "2024 — 2025",
+    role: "Data Analyst · équipe de 3",
+    summary:
+      "Des rapports Power BI pour le staff du GF38 : charge d’entraînement, performances GPS, forme et poids des joueurs, comparés aux objectifs fixés par le préparateur physique.",
+    tags: ["Power BI", "DAX", "Power Query", "Excel", "Gestion de projet"],
+    figures: [
+      { value: "5", label: "sources Excel modélisées" },
+      { value: "66", label: "variables GPS exploitées" },
+      { value: "3", label: "rapports Power BI livrés" },
+      { value: "4 mois", label: "de projet avec un vrai client" },
+    ],
+    context:
+      "L’entraîneur adjoint en charge de la performance du GF38 consolidait à la main des données GPS, de ressenti (RPE / wellness) et de poids. Objectif : comparer entraînements et matchs et produire un rapport clair pour le coach.",
+    actions: [
+      "Analyse du fichier source (GPS, RPE, poids, cibles, objectifs) et du dictionnaire de variables fourni par le club.",
+      "Modèle de données Power BI : extraction des sessions d’entraînement en dimension, calendrier, relations joueurs / dates.",
+      "Mesures DAX : ratios de charge, moyenne mobile sur 21 jours, comparaison à même « day code », écarts aux cibles.",
+      "Rapports interactifs avec signets, mise en forme conditionnelle et zone de commentaires pour le coach.",
+      "Pilotage PRINCE2 + Agile : spécifications, maquettes, matrice des risques, cahier de recettes, Trello.",
+      "Documentation d’installation et d’utilisation remise au club.",
+    ],
+    results: [
+      "Moins de manipulations manuelles et moins d’erreurs de saisie.",
+      "Rapports produits en quelques clics au lieu d’une consolidation à la main.",
+      "Un staff qui lit la charge de chaque joueur d’un coup d’œil grâce aux codes couleur.",
+    ],
+    proof:
+      "Je sais modéliser plusieurs sources de données, recueillir un besoin métier et livrer un outil documenté à des utilisateurs non techniciens.",
+    cover: {
+      src: "/projets/gf38-apercu-entrainement.webp",
+      alt: "Rapport Power BI d’aperçu d’une session d’entraînement du GF38, noms des joueurs floutés",
+      caption: "Aperçu d’une session d’entraînement (noms des joueurs floutés).",
+    },
+    gallery: [
+      {
+        src: "/projets/gf38-metaboliques.webp",
+        alt: "Rapport coach sur les indicateurs métaboliques et énergétiques, noms floutés",
+        caption: "Rapport au coach : indicateurs GPS et commentaires (noms floutés).",
+      },
+      {
+        src: "/projets/gf38-architecture.webp",
+        alt: "Schéma de l’architecture des fichiers du projet",
+        caption: "Architecture : un fichier Excel source, deux rapports Power BI.",
+      },
+      {
+        src: "/projets/gf38-modele-donnees.webp",
+        alt: "Modèle de données Power BI du projet GF38, noms des champs floutés",
+        caption: "Modèle de données Power BI (champs floutés).",
+      },
+      {
+        video: "/projets/gf38-demo-session.mp4",
+        alt: "Démonstration du rapport Power BI d’aperçu d’une session d’entraînement, noms des joueurs floutés",
+        caption: "Démonstration : filtres par date et par joueur sur l’aperçu d’une session (noms floutés).",
+      },
+    ],
+    logo: { src: "/projets/logo-gf38.png", alt: "Logo Grenoble Foot 38", caption: "Grenoble Foot 38" },
+  },
+  {
     slug: "application-r-shiny-gf38",
     category: "Projet académique",
     title: "Application d’analyse statistique R Shiny",
@@ -317,35 +345,6 @@ export const projects: Project[] = [
       },
     ],
     logo: { src: "/projets/logo-gf38.png", alt: "Logo Grenoble Foot 38", caption: "Grenoble Foot 38" },
-  },
-  {
-    slug: "benchmark-big-data-spark",
-    category: "Projet académique",
-    title: "Benchmark Big Data : Python vs Spark",
-    organization: "BUT Science des Données · Université Grenoble Alpes",
-    period: "2025",
-    role: "Projet en binôme",
-    summary:
-      "Comparaison des temps de traitement entre Python natif et Apache Spark sur des corpus de 10 Mo à 1 Go : Spark traite 1 Go en 9 s contre 132 s.",
-    tags: ["PySpark", "Python", "Big Data", "Performance"],
-    figures: [
-      { value: "×15", label: "plus rapide avec Spark sur 1 Go" },
-      { value: "1 Go", label: "de texte traité" },
-    ],
-    context: "Mesurer à partir de quel volume un traitement distribué devient rentable.",
-    actions: [
-      "Constitution de corpus de 10 Mo à 1 Go (Projet Gutenberg).",
-      "WordCount avec filtrage des mots vides en Python natif puis en Spark (RDD, map / reduceByKey).",
-      "Mesure et visualisation des temps d’exécution.",
-    ],
-    results: ["Spark garde une progression quasi linéaire là où Python natif explose au-delà de 500 Mo."],
-    proof: "Je sais choisir l’outil adapté au volume de données, sans surdimensionner.",
-    cover: {
-      src: "/projets/spark-benchmark.webp",
-      alt: "Graphique comparant les temps d’exécution de Python natif et de Spark",
-      caption: "Temps d’exécution selon la taille du fichier.",
-    },
-    gallery: [],
   },
   {
     slug: "prevision-series-temporelles",
@@ -395,93 +394,25 @@ export type Tool = {
 
 export const toolGroups: { title: string; tools: Tool[] }[] = [
   {
-    title: "Analyse & reporting",
+    title: "Ingénierie des données",
+    tools: [
+      { name: "Python", monogram: "PY", usage: "pandas, ETL, API, scraping", color: "#3776AB" },
+      { name: "SQL", monogram: "SQL", usage: "Requêtes, modélisation, contrôle d’intégrité", color: "#4479A1" },
+      { name: "PySpark", monogram: "SP", usage: "Traitement distribué de gros volumes", color: "#E25A1C" },
+      { name: "PostgreSQL", monogram: "PG", usage: "Stockage et cache de données (Supabase)", color: "#4169E1" },
+      { name: "Access", monogram: "AC", usage: "Bases de données métier", color: "#A4373A" },
+      { name: "VBA", monogram: "VB", usage: "Macros de nettoyage et d’insertion", color: "#867DB1" },
+    ],
+  },
+  {
+    title: "Analyse & restitution",
     tools: [
       { name: "Power BI", monogram: "BI", usage: "DAX, Power Query, modèles de données", color: "#F2C811" },
-      { name: "Excel", monogram: "XL", usage: "Power Query, tableaux croisés, VBA", color: "#21A366" },
+      { name: "Excel", monogram: "XL", usage: "Power Query, tableaux croisés", color: "#21A366" },
+      { name: "R", monogram: "R", usage: "Statistiques, prévision, Shiny", color: "#276DC3" },
       { name: "QGIS", monogram: "QG", usage: "Cartographie thématique", color: "#93B023" },
       { name: "Tableau", monogram: "TB", usage: "Data visualisation", color: "#E97627" },
     ],
-  },
-  {
-    title: "Données & programmation",
-    tools: [
-      { name: "Python", monogram: "PY", usage: "pandas, API, scraping, automatisation", color: "#3776AB" },
-      { name: "SQL", monogram: "SQL", usage: "MySQL, Access, LibreOffice Base", color: "#4479A1" },
-      { name: "R", monogram: "R", usage: "Statistiques, prévision, Shiny", color: "#276DC3" },
-      { name: "PySpark", monogram: "SP", usage: "Traitement de gros volumes", color: "#E25A1C" },
-      { name: "VBA", monogram: "VB", usage: "Macros de nettoyage et d’insertion", color: "#867DB1" },
-      { name: "Access", monogram: "AC", usage: "Bases de données métier", color: "#A4373A" },
-    ],
-  },
-  {
-    title: "IA & développement rapide",
-    tools: [
-      { name: "Claude Code", monogram: "CC", usage: "Développement et automatisation assistés par IA", color: "#D97757" },
-      { name: "Lovable", monogram: "LV", usage: "Applications web en quelques jours", color: "#FF5C8A" },
-      { name: "Supabase", monogram: "SB", usage: "Base PostgreSQL et cache pour applications", color: "#3ECF8E" },
-    ],
-  },
-];
-
-export type Offer = {
-  letter: string;
-  name: string;
-  title: string;
-  description: string;
-  features: string[];
-  audience: string;
-  accentClass: string;
-};
-
-export const offers: Offer[] = [
-  {
-    letter: "A",
-    name: "Préparation de données",
-    title: "Des données propres, prêtes à être analysées.",
-    description:
-      "Vos fichiers sont dispersés, en doublon ou incohérents ? Je les nettoie, les fusionne et les structure pour fiabiliser toutes vos analyses.",
-    features: [
-      "Nettoyage et fusion de fichiers",
-      "Suppression des doublons",
-      "Standardisation et identifiants",
-      "Structuration relationnelle",
-      "Requêtes SQL et base prête pour Power BI",
-    ],
-    audience: "Structures avec plusieurs fichiers, sources ou formats qui ne communiquent pas entre eux.",
-    accentClass: "bg-offer-blue/15 text-offer-blue",
-  },
-  {
-    letter: "B",
-    name: "Dashboard",
-    title: "Vos fichiers Excel deviennent un tableau de bord.",
-    description:
-      "Un dashboard Power BI interactif, pensé pour vos décisions et transmissible à vos équipes, avec une courte formation à la prise en main.",
-    features: [
-      "Recueil du besoin et choix des KPI",
-      "Power Query et modèle de données",
-      "Mesures DAX",
-      "Dashboard interactif",
-      "Guide d’utilisation et formation",
-    ],
-    audience: "PME, commerces, associations, cabinets, clubs sportifs et collectivités.",
-    accentClass: "bg-offer-green/15 text-offer-green",
-  },
-  {
-    letter: "C",
-    name: "Automatisation",
-    title: "Supprimez vos tâches répétitives grâce à l’IA.",
-    description:
-      "Reporting qui s’actualise seul, scripts de consolidation, petite application IA sur mesure : vous récupérez le temps passé à copier-coller.",
-    features: [
-      "Audit des tâches répétitives",
-      "Scripts Python et macros VBA",
-      "Reporting automatisé",
-      "Application IA sur mesure",
-      "Process documenté et transmis",
-    ],
-    audience: "Équipes qui consolident encore leurs chiffres à la main chaque semaine ou chaque mois.",
-    accentClass: "bg-offer-yellow/15 text-offer-yellow",
   },
 ];
 
