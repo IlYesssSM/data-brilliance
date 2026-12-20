@@ -1,6 +1,6 @@
 # Ilyes Lakhdar — Portfolio Data Engineer (alternance)
 
-Portfolio de ma recherche d’alternance en Data Engineering à Grenoble : pipelines ETL, modélisation SQL, Python, Spark et Power BI.
+Portfolio de ma recherche d’alternance en Data Engineering à Grenoble : pipelines ETL, modélisation relationnelle, Python, SQL et Power BI.
 
 **Profil LinkedIn :** [ilyes-lakhdar](https://www.linkedin.com/in/ilyes-lakhdar-71638b26a/)
 
@@ -10,7 +10,7 @@ Portfolio de ma recherche d’alternance en Data Engineering à Grenoble : pipel
 |---|---|
 | Accueil | Positionnement (alternance Data Engineer), chiffres clés |
 | Profil en 30 secondes | Spécialités, points forts, apport en alternance, formation |
-| Compétences | Ingestion & ETL, modélisation & stockage, traitement & restitution, alternance recherchée |
+| Compétences | Ingestion & ETL, modélisation & stockage, analyse & restitution, alternance recherchée |
 | Projets | 8 projets, chacun avec sa fiche détaillée (`/projets/<slug>`) |
 | Outils | Python, SQL, PySpark, PostgreSQL, Power BI, R… |
 | Référents | Tuteurs et encadrants joignables par e-mail |

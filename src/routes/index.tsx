@@ -23,7 +23,7 @@ import { OG_IMAGE } from "@/lib/site";
 
 const proofPoints = [
   { value: "45 → 1", label: "fichiers hétérogènes intégrés dans une base unique par une chaîne ETL (Ville de Grenoble)" },
-  { value: "×15", label: "plus rapide avec Spark sur 1 Go de données qu’en Python natif" },
+  { value: "5 → 1", label: "sources Excel structurées en un modèle relationnel sous Power Query pour optimiser requêtes et analyses (GF38)" },
   { value: "3", label: "expériences terrain : collectivité, start-up deeptech, club professionnel" },
 ];
 
@@ -31,7 +31,7 @@ const atAGlance = [
   {
     icon: Gauge,
     title: "Spécialités",
-    items: ["Pipelines ETL et intégration de données", "Modélisation et bases SQL", "Automatisation des flux en Python", "Restitution Power BI"],
+    items: ["Pipelines ETL et intégration de données", "Modélisation relationnelle des données", "Automatisation des flux en Python", "Restitution Power BI"],
   },
   {
     icon: ShieldCheck,
@@ -56,15 +56,15 @@ const skillGroups = [
   {
     number: "02",
     title: "Modélisation & stockage",
-    description: "Structurer la donnée dans un modèle relationnel fiable, contrôlé et prêt à être interrogé.",
-    skills: ["SQL", "PostgreSQL", "Modèle relationnel", "Access"],
+    description: "Structurer la donnée en un schéma relationnel (tables de faits, dimensions, relations) pour optimiser les requêtes et les analyses.",
+    skills: ["Modèle relationnel", "SQL", "Power Query", "PostgreSQL", "Access"],
     icon: Database,
   },
   {
     number: "03",
-    title: "Traitement & restitution",
-    description: "Traiter des volumes importants et mettre les données à disposition des équipes métier.",
-    skills: ["PySpark", "Power BI", "DAX", "R"],
+    title: "Analyse & restitution",
+    description: "Mettre des données fiables à disposition des équipes métier, sous forme d’indicateurs et de tableaux de bord.",
+    skills: ["Power BI", "DAX", "R", "QGIS"],
     icon: BarChart3,
   },
 ];
@@ -83,19 +83,19 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Ilyes Lakhdar, diplômé d’un BUT Science des Données, recherche une alternance en Data Engineering à Grenoble : pipelines ETL, Python, SQL, Spark et Power BI.",
+          "Ilyes Lakhdar, diplômé d’un BUT Science des Données, recherche une alternance en Data Engineering à Grenoble : pipelines ETL, modélisation relationnelle, Python, SQL et Power BI.",
       },
       { property: "og:title", content: "Ilyes Lakhdar - Portfolio Data Engineer (alternance)" },
       {
         property: "og:description",
-        content: "Recherche d’alternance Data Engineer : pipelines ETL, modélisation SQL, Python, Spark et Power BI.",
+        content: "Recherche d’alternance Data Engineer : pipelines ETL, modélisation relationnelle, Python, SQL et Power BI.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_FR" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Ilyes Lakhdar - Portfolio Data Engineer en alternance : pipelines ETL, SQL, Python, Spark" },
+      { property: "og:image:alt", content: "Ilyes Lakhdar - Portfolio Data Engineer en alternance : pipelines ETL, modélisation relationnelle, SQL, Python" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
@@ -143,7 +143,7 @@ function Index() {
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
                 Diplômé d’un BUT Science des Données, je recherche une alternance en Data Engineering.
-                Je conçois des flux de données de bout en bout : extraction, nettoyage, modélisation SQL,
+                Je conçois des flux de données de bout en bout : extraction, nettoyage, modélisation relationnelle,
                 automatisation en Python et mise à disposition dans Power BI.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">

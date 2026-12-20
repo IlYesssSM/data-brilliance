@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Ilyes Lakhdar - Portfolio Data Engineer (alternance)" },
-      { name: "description", content: "Portfolio Data Engineer en alternance : pipelines ETL, SQL, Python, Spark et Power BI." },
+      { name: "description", content: "Portfolio Data Engineer en alternance : pipelines ETL, modélisation relationnelle, SQL, Python et Power BI." },
       { name: "author", content: "Ilyes Lakhdar" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
