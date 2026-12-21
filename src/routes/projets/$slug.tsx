@@ -14,7 +14,7 @@ export const Route = createFileRoute("/projets/$slug")({
   head: ({ loaderData }) => {
     const project = loaderData?.project;
     if (!project) return { meta: [{ title: "Projet introuvable — Ilyes Lakhdar" }] };
-    const title = `${project.title} — Ilyes Lakhdar, Data Analyst`;
+    const title = `${project.title} — Ilyes Lakhdar, Data Engineer (alternance)`;
     const image = project.cover.src ? `${SITE_URL}${project.cover.src}` : OG_IMAGE;
     return {
       meta: [
@@ -163,10 +163,10 @@ function ProjectPage() {
                 </Link>
                 <Link
                   to="/"
-                  hash="prestations"
+                  hash="competences"
                   className="inline-flex h-11 items-center gap-2 border border-border px-5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                 >
-                  Voir les prestations
+                  Voir mes compétences
                 </Link>
               </div>
             </div>

@@ -1,6 +1,6 @@
-# Ilyes Lakhdar — Portfolio Data Analyst freelance
+# Ilyes Lakhdar — Portfolio Data Engineer (alternance)
 
-Site vitrine de mon activité de Data Analyst freelance à Grenoble : dashboards Power BI, automatisation du reporting et préparation des données.
+Portfolio de ma recherche d’alternance en Data Engineering à Grenoble : pipelines ETL, modélisation relationnelle, Python, SQL et Power BI.
 
 **Profil LinkedIn :** [ilyes-lakhdar](https://www.linkedin.com/in/ilyes-lakhdar-71638b26a/)
 
@@ -8,12 +8,11 @@ Site vitrine de mon activité de Data Analyst freelance à Grenoble : dashboards
 
 | Section | Contenu |
 |---|---|
-| Accueil | Positionnement (Data Analyst · IA & automatisation), chiffres clés |
-| Profil en 30 secondes | Spécialités, points forts, bénéfices client |
-| Expertise | Décisionnel, data engineering, automatisation & IA |
+| Accueil | Positionnement (alternance Data Engineer), chiffres clés |
+| Profil en 30 secondes | Spécialités, points forts, apport en alternance, formation |
+| Compétences | Ingestion & ETL, modélisation & stockage, analyse & restitution, alternance recherchée |
 | Projets | 8 projets, chacun avec sa fiche détaillée (`/projets/<slug>`) |
-| Outils | Power BI, Excel, Python, SQL, R, Claude Code, Lovable… |
-| Prestations | A · Préparation de données — B · Dashboard — C · Automatisation |
+| Outils | Python, SQL, PySpark, PostgreSQL, Power BI, R… |
 | Référents | Tuteurs et encadrants joignables par e-mail |
 | Contact | Formulaire (envoi par e-mail via FormSubmit) + LinkedIn |
 
@@ -60,7 +59,7 @@ public/
 └── projets/           # Captures des projets
 ```
 
-Les contenus (projets, outils, prestations, référents) sont centralisés dans `src/data/portfolio.ts`. Pour ajouter une capture ou une vidéo, déposer le fichier dans `public/projets/` et renseigner `src` ou `video` sur le média concerné : tant qu’un média n’a pas de source, le site affiche un emplacement vide `[ … ]`.
+Les contenus (projets, outils, référents) sont centralisés dans `src/data/portfolio.ts`. Pour ajouter une capture ou une vidéo, déposer le fichier dans `public/projets/` et renseigner `src` ou `video` sur le média concerné : tant qu’un média n’a pas de source, le site affiche un emplacement vide `[ … ]`.
 
 ## Formulaire de contact
 
